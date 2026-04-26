@@ -21,7 +21,7 @@ const YearGridCard: React.FC<YearGridCardProps> = ({
         {messageData
           .filter((message) => message.year === yearProps) // 指定の学年だけを表示
           .map((message) => (
-            <Grid key={message.name} sx={{ xs: 12, md: 6 }}>
+            <Grid key={message.id} sx={{ xs: 12, md: 6 }}>
               <MessageCard
                 name={message.name}
                 message={message.message}
