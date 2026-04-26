@@ -18,7 +18,7 @@ const GridCard: React.FC<GridCardProps> = ({
         justifyContent={"center"}
       >
         {messageData.map((message) => (
-          <Grid key={message.name} sx={{ xs: 12, md: 6 }}>
+          <Grid key={message.id} sx={{ xs: 12, md: 6 }}>
             <MessageCard
               name={message.name}
               message={message.message}

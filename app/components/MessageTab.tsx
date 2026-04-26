@@ -4,12 +4,13 @@ import { Box, Tab } from "@mui/material";
 import { TabContext, TabList, TabPanel } from "@mui/lab";
 import GridCard from "./GridCard";
 import YearGridCard from "./YearGridCard";
-import { useMessageData } from "../data/fetchData";
+import { messageData } from "../data/messages";
+// import { useMessageData } from "../data/fetchData";
 import CherryBlossom from "./CherryBlossom";
 
 const MessageTab = () => {
   const [value, setValue] = React.useState("1");
-  const messageData = useMessageData();
+  // const messageData = useMessageData();
   const tabColors: Record<string, string> = {
     "1": "#D16EA2", // ピンク
     "2": "#287FB9", // 青
