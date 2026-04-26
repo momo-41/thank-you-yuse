@@ -41,9 +41,12 @@ const Gallery: React.FC<GalleryProps> = ({ images, id }) => {
               <Image
                 src={image}
                 alt="Picture of the author"
-                layout="fill"
-                objectFit="cover"
-                objectPosition="center"
+                fill
+                // sizes="(max-width: 900px) 33vw, 100vw"
+                style={{
+                  objectFit: "cover",
+                  objectPosition: "center",
+                }}
               />
             </Box>
           ))}
