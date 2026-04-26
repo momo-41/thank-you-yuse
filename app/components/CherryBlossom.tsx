@@ -10,33 +10,34 @@ interface Petal {
   rotation: number;
 }
 
+const FALL_SPEED = 55; // 落下速度（px/秒）
+
 const CherryBlossom = () => {
   const [petals, setPetals] = useState<Petal[]>([]);
   const [fallDuration, setFallDuration] = useState<number>(10); // フォールバック用
   const containerRef = useRef<HTMLDivElement>(null);
-  const FALL_SPEED = 55; // 落下速度（px/秒）
 
   // ResizeObserver を使って親コンテナの高さの変化を監視し、duration を再計算
   useEffect(() => {
-    if (!containerRef.current) return;
+    const element = containerRef.current;
+    if (!element) return;
 
     const updateDuration = () => {
-      const containerHeight = containerRef.current!.offsetHeight;
-      if (containerHeight) {
+      const containerHeight = element.offsetHeight;
+
+      if (containerHeight > 0) {
         setFallDuration(containerHeight / FALL_SPEED);
       }
     };
 
     updateDuration();
-    const resizeObserver = new ResizeObserver(() => {
-      updateDuration();
-    });
-    resizeObserver.observe(containerRef.current);
+    const resizeObserver = new ResizeObserver(updateDuration);
+    resizeObserver.observe(element);
 
     return () => {
       resizeObserver.disconnect();
     };
-  }, [FALL_SPEED]);
+  }, []);
 
   // 花びら生成ロジック（delay、サイズ、回転はランダム）
   useEffect(() => {
